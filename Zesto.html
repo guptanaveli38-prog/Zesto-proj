@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZESTO — Order Food Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">ZE<span>STO</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Menu</a></li>
+    <li><a href="#">Restaurants</a></li>
+    <li><a href="#">Offers</a></li>
+    <li><a href="#">Track Order</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="toggleCart()">
+      🛒 Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Free delivery on orders ₹299+</div>
+    <h1>Hungry? We've<br>got <em>the best</em><br>food for you.</h1>
+    <p class="hero-sub">Order from 500+ restaurants in your city. Fresh ingredients, lightning-fast delivery, and flavors that'll keep you coming back.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.querySelector('.search-section').scrollIntoView({behavior:'smooth'})">Order Now →</button>
+      <button class="btn-outline">Browse Menu</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Restaurants</div>
+      </div>
+      <div>
+        <div class="stat-num">30min</div>
+        <div class="stat-label">Avg. Delivery</div>
+      </div>
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">App Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="circle-1"></div>
+    <div class="circle-2"></div>
+    <div class="hero-image-wrap">
+      🍕
+      <div class="floating-badge badge-1">🌶️ Spicy Week Deals!</div>
+      <div class="floating-badge badge-2">⚡ 25 min delivery</div>
+      <div class="floating-badge badge-3">🔥 Trending Now</div>
+    </div>
+  </div>
+</section>
+
+<div class="search-section reveal">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" type="text" placeholder="Search for dishes, restaurants, cuisines..." oninput="filterFoods(this.value)" id="searchInput">
+  </div>
+  <button class="filter-btn active" onclick="setSort('all', this)">All</button>
+  <button class="filter-btn" onclick="setSort('popular', this)">Popular</button>
+  <button class="filter-btn" onclick="setSort('fast', this)">Fast Delivery</button>
+  <button class="filter-btn" onclick="setSort('veg', this)">Veg Only 🌱</button>
+</div>
+
+<section class="section reveal">
+  <div class="section-header">
+    <div>
+      <div class="section-title">What are you<br>craving <span>today?</span></div>
+    </div>
+    <a href="#" class="see-all">See all cuisines →</a>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card active" onclick="filterByCategory('all', this)">
+      <div class="cat-emoji">🍽️</div>
+      <div class="cat-name">All</div>
+      <div class="cat-count">200+ items</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('pizza', this)">
+      <div class="cat-emoji">🍕</div>
+      <div class="cat-name">Pizza</div>
+      <div class="cat-count">42 items</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('burger', this)">
+      <div class="cat-emoji">🍔</div>
+      <div class="cat-name">Burgers</div>
+      <div class="cat-count">35 items</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('sushi', this)">
+      <div class="cat-emoji">🍱</div>
+      <div class="cat-name">Sushi</div>
+      <div class="cat-count">28 items</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('biryani', this)">
+      <div class="cat-emoji">🍛</div>
+      <div class="cat-name">Biryani</div>
+      <div class="cat-count">50 items</div>
+    </div>
+    <div class="cat-card" onclick="filterByCategory('dessert', this)">
+      <div class="cat-emoji">🍰</div>
+      <div class="cat-name">Desserts</div>
+      <div class="cat-count">38 items</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="section-header reveal">
+    <div class="section-title">Popular <span>Near You</span></div>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="food-grid" id="foodGrid">
+  </div>
+</section>
+
+<section class="promo-section reveal">
+  <div class="promo-grid">
+    <div class="promo-card promo-main">
+      <div>
+        <h3>Free Delivery on<br>Your First Order!</h3>
+        <p>Use code below and enjoy fee-free delivery anywhere in the city.</p>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="code-box">ZESTO2026</div>
+          <button class="btn-dark" onclick="copyCode()">Copy Code</button>
+        </div>
+      </div>
+      <div class="promo-emoji">🎁</div>
+    </div>
+    <div class="promo-card promo-side" style="flex-direction:column;text-align:center">
+      <div class="promo-emoji">🔥</div>
+      <h3>Weekend Specials</h3>
+      <p>Up to 40% off on selected restaurants every weekend</p>
+      <button class="btn-white">Explore Deals</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-logo">ZE<span style="color:var(--fire-light);font-style:italic">STO</span></div>
+    <p>Your favourite food, delivered<br>fresh and fast to your doorstep.</p>
+  </div>
+  <div>
+    <h4>Company</h4>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Careers</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Press</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Support</h4>
+    <ul>
+      <li><a href="#">Help Centre</a></li>
+      <li><a href="#">Track Order</a></li>
+      <li><a href="#">Refund Policy</a></li>
+      <li><a href="#">Contact Us</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Legal</h4>
+    <ul>
+      <li><a href="#">Privacy Policy</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Cookie Policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h2>Your Cart 🛒</h2>
+    <button class="btn-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-emoji">🍽️</div>
+      <p style="font-weight:600;margin-bottom:8px">Your cart is empty</p>
+      <p style="font-size:0.85rem">Add some delicious food!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-row"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <div class="cart-row"><span>Delivery fee</span><span style="color:var(--green);font-weight:600">FREE</span></div>
+    <div class="cart-row"><span>Taxes (5%)</span><span id="taxAmt">₹0</span></div>
+    <div class="cart-row" style="padding-top:12px;border-top:1px solid var(--cream)">
+      <span class="cart-total">Total</span>
+      <span class="cart-total" id="totalAmt">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="placeOrder()">Place Order →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="main.js"></script>
+</body>
+</html>
